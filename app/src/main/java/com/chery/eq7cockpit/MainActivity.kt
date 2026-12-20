@@ -487,7 +487,7 @@ class MainActivity : ComponentActivity() {
                 doorsText = strings.t("الأبواب: ", "Doors: ") + if (sim) strings.t("مقفلة", "Locked") else "--",
                 lightsText = strings.t("الإضاءة: ", "Lights: ") + if (sim) strings.t("تلقائي", "Auto") else "--",
                 doorsLocked = if (sim) true else null,
-                onClimate = { setClimate(it) },
+                onClimate = { updateClimate(it) },
                 onNavigate = { goTo(it) },
                 onVoice = { openVoice() }
             ) {
@@ -701,7 +701,7 @@ class MainActivity : ComponentActivity() {
         screen = s
     }
 
-    private fun setClimate(c: ClimateState) {
+    private fun updateClimate(c: ClimateState) {
         climate = c
         prefs.edit()
             .putFloat("climate_left", c.left).putFloat("climate_right", c.right)
@@ -763,7 +763,7 @@ class MainActivity : ComponentActivity() {
             }
             is VoiceCommand.SetClimate -> {
                 // UI preview only: the app never sends HVAC commands to the car.
-                setClimate(climate.copy(left = cmd.tempC.toFloat(), right = cmd.tempC.toFloat()))
+                updateClimate(climate.copy(left = cmd.tempC.toFloat(), right = cmd.tempC.toFloat()))
                 voiceStatus = if (ar) "تم ضبط المكيف على ${cmd.tempC}° (معاينة)" else "AC set to ${cmd.tempC}° (preview)"
             }
             VoiceCommand.BatteryStatus -> {
